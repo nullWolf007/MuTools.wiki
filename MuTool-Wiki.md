@@ -1,9 +1,9 @@
 ## 前言
 * 整理了常用的工具类
 
-## MuToast
+## 一、MuToast
 * 对Toast进行了二次封装
-### 基本使用
+### 1.基本使用
 ```java
 MuToast.info("ceshi");
 ```
@@ -12,7 +12,7 @@ MuToast.info("ceshi");
 * success()
 * error()
 * warning()
-### 特殊使用
+### 2.特殊使用
 ```java
 MuToast.Config.getInstance().allowQueue(flase).apply();
 ```
@@ -22,9 +22,9 @@ MuToast.custom(...);
 ```
 * 如需额外属性色黄之，如图标样式等，可使用custom方法，传入参数去完成
 
-## MuSP
+## 二、MuSP
 * 对SharedPreferences进行封装
-### 基本使用
+### 1.基本使用
 ```java
 MuSP.putString(this, "avatar", "name", "nullWolf");//写入数据
 MuSP.getString(this, "avatar", "name", "");//读数据
