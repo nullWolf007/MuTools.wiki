@@ -3,7 +3,7 @@
 
 ## MuToast
 * 对Toast进行了二次封装
-### 基本使用使用
+### 基本使用
 ```java
 MuToast.info("ceshi");
 ```
@@ -21,3 +21,25 @@ MuToast.Config.getInstance().allowQueue(flase).apply();
 MuToast.custom(...);
 ```
 * 如需额外属性色黄之，如图标样式等，可使用custom方法，传入参数去完成
+
+## MuSP
+* 对SharedPreferences进行封装
+### 基本使用
+```java
+MuSP.putString(this, "avatar", "name", "nullWolf");//写入数据
+MuSP.getString(this, "avatar", "name", "");//读数据
+MuSP.clearPreferenceByNameAndKey(this, "avatar", "name");//清空指定xml的key值
+MuSP.clearPreferenceByName(this, "avatar");//清空整个指定的xml
+```
+* putString()
+* getString()
+* putInt()
+* getInt()
+* putLong()
+* getLong()
+* putFloat()
+* getFloat()
+* putBoolean()
+* getBoolean()
+* clearPreferenceByNameAndKey()
+* clearPreferenceByName()
