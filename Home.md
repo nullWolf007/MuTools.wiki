@@ -12,7 +12,7 @@
 
 ## 前言
 
-* **如需查看详细的函数文档，[点击进入](https://github.com/nullWolf007/projectApi/tree/master/MuTool)，下载即可查看详细api文档**
+* **如需查看详细的函数文档，[点击进入](https://github.com/nullWolf007/projectApi)，下载MuTool即可查看详细api文档**
 
 * 整理了常用的工具类
 
