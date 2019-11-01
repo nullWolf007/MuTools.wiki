@@ -20,10 +20,10 @@
 * 对Toast进行了二次封装
 ### 1.基本使用
 ```java
-MuToast.info("ceshi");
-MuToast.success("ceshi");
-MuToast.error("ceshi");
-MuToast.warning("ceshi");
+MuToast.info("ceshi");//消息toast
+MuToast.success("ceshi");//成功toast
+MuToast.error("ceshi");//错误toast
+MuToast.warning("ceshi");//警告toast
 ```
 ### 2.特殊使用
 ```java
@@ -33,7 +33,7 @@ MuToast.Config.getInstance().allowQueue(flase).apply();
 ```java
 MuToast.custom(...);
 ```
-* 如需额外属性色黄之，如图标样式等，可使用custom方法，传入参数去完成
+* 如需额外属性设置，如图标样式等，可使用custom方法，传入参数去完成
 
 ## 二、MuSP
 * 对SharedPreferences进行封装
@@ -55,3 +55,4 @@ MuActivityTool.addActivity(this,getClass());//添加Activity
 MuActivityTool.removeActivity(this);//移除activity
 MuActivityTool.finishActivity(this);//移除activity并且finsih当前页面
 ```
+
