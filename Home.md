@@ -7,6 +7,8 @@
     - [ 1.基本使用](#1基本使用)
   - [ 三、MuActivityTool](#三MuActivityTool)
     - [ 1.基本使用](#1基本使用)
+  - [ 四、MuPermissionsTool](#四MuPermissionsTool)
+    - [ 1.基本使用](#1基本使用)
   <!-- /TOC -->
 [TOC]
 
@@ -56,3 +58,45 @@ MuActivityTool.removeActivity(this);//移除activity
 MuActivityTool.finishActivity(this);//移除activity并且finsih当前页面
 ```
 
+## 四、MuPermissionsTool
+
+* 对Permissions权限进行封装
+
+### 1.基本使用
+
+```java
+ 	public static String[] STORAGE_PERMISSIONS = {Manifest.permission.WRITE_EXTERNAL_STORAGE,
+            Manifest.permission.RECORD_AUDIO};//需要的权限
+	public static int REQUEST_CODE = 233;//requestCode的值
+
+	@Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_CODE) {//进入设置 之后返回的处理
+            permissionsDeal();
+        }
+    }
+
+    public void permissionsDeal() {
+        MuPermissionsTool.requestPermission(this, REQUEST_CODE, new MuPermissionsTool.PermissionListener() {
+            @Override
+            public void onPermissionSucceed(int requestCode, List<String> grantedList) {
+               //权限申请成功 可跳转
+            }
+
+            @Override
+            public void onPermissionFailed(int requestCode, List<String> deniedList) {
+                //权限申请失败 需要再次请求 并相应弹出对话框
+                String[] strings = new String[deniedList.size()];
+                deniedList.toArray(strings);
+                MuPermissionsTool.requestRationalePermission(SplashActivity.this, this, strings);
+            }
+
+            @Override
+            public void onPermissionsDialogCancel() {
+                //对话框取消的处理
+                SplashActivity.this.finish();
+            }
+        }, STORAGE_PERMISSIONS);
+    }
+```
