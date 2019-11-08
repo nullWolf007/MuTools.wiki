@@ -9,7 +9,26 @@
     - [ 1.基本使用](#1基本使用)
   - [ 四、MuPermissionsTool](#四MuPermissionsTool)
     - [ 1.基本使用](#1基本使用)
+  - [ 五、MuAZSidebar](#五MuAZSidebar)
+    - [ 1.基本使用-xml](#1基本使用xml)
+    - [ 2.基本使用-Activity/Fragment](#2基本使用ActivityFragment)
   <!-- /TOC -->
+- <!-- TOC -->
+  - [ 前言](#前言)
+  - [ 一、MuToast](#一MuToast)
+    - [ 1.基本使用](#1基本使用)
+    - [ 2.特殊使用](#2特殊使用)
+  - [ 二、MuSP](#二MuSP)
+    - [ 1.基本使用](#1基本使用)
+  - [ 三、MuActivityTool](#三MuActivityTool)
+    - [ 1.基本使用](#1基本使用)
+  - [ 四、MuPermissionsTool](#四MuPermissionsTool)
+    - [ 1.基本使用](#1基本使用)
+  - [ 五、MuAZSidebar](#五MuAZSidebar)
+    - [ 1.基本使用-xml](#1基本使用-xml)
+    - [ 2.基本使用-Activity/Fragment](#2基本使用-ActivityFragment)
+  <!-- /TOC -->
+
 [TOC]
 
 ## 前言
@@ -100,3 +119,64 @@ MuActivityTool.finishActivity(this);//移除activity并且finsih当前页面
         }, STORAGE_PERMISSIONS);
     }
 ```
+
+## 五、MuAZSidebar
+
+* 仿照微信通讯录侧边栏的自定义控件
+
+### 1.基本使用-xml
+
+```xml
+<com.mumu.kernel.ui.view.sidebar.MuAZSidebar
+	android:id="@+id/activity_azsidebar"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	app:sidebarTextColor="@color/colorPrimary" />
+```
+
+在xml种引入此控件就行，控件自定义属性说明
+
+```xml
+    <declare-styleable name="MuAZSideBar">
+        <!--默认字体颜色-->
+        <attr name="sidebarTextColor" format="color|reference" />
+        <!--//选中字体小字颜色-->
+        <attr name="sidebarChooseTextColor" format="color|reference" />
+        <!--//选中字体大字颜色-->
+        <attr name="sidebarChooseShowTextColor" format="color|reference" />
+        <!--//圆形背景颜色-->
+        <attr name="sidebarCircleBgColor" format="color|reference" />
+        <!--默认字体小字大小-->
+        <attr name="sidebarTextSize" format="dimension" />
+        <!--选中字体大字大小-->
+        <attr name="sidebarChooseShowTextSize" format="dimension" />
+        <attr name="sidebarRadius" format="dimension" />
+        <!--圆的半径-->
+        <attr name="sidebarBallRadius" format="dimension" />
+    </declare-styleable>
+```
+
+需要自定义属性秩序按照app:sidebarTextColor="@color/colorPrimary"这种方式取自定义
+
+### 2.基本使用-Activity/Fragment
+
+```java
+MuAZSidebar sidebar = findViewById(R.id.activity_azsidebar);
+sidebar.setOnTouchLetterChangeListener(new MuAZSidebar.OnTouchLetterChangeListener() {
+	@Override
+	public void onLetterChange(String letter) {
+		Log.i("点击", "onLetterChange: " + letter);
+	}
+});
+```
+
+触摸事件，直接调用setOnTouchLetterChangeListener即可，会返回触摸的letter
+
+```java
+sidebar.setLetters(List<String>);
+```
+
+可以使用setLetters自定义字母集合，默认为从A-Z和其他（#）和收藏（☆）
+
+
+
