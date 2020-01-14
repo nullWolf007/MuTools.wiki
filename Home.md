@@ -1,4 +1,4 @@
-
+[TOC]
 - <!-- TOC -->
   - [ 前言](#前言)
   - [ 一、MuToast](#一MuToast)
@@ -13,10 +13,9 @@
   - [ 五、MuAZSidebar](#五MuAZSidebar)
     - [ 1.基本使用-xml](#1基本使用-xml)
     - [ 2.基本使用-Activity/Fragment](#2基本使用-ActivityFragment)
+  - [ 六、MuFileTool](#六MuFileTool)
+    - [ 6.1 常用方法](#61-常用方法)
   <!-- /TOC -->
-
-[TOC]
-
 ## 前言
 
 * **如需查看详细的函数文档，[点击进入](https://github.com/nullWolf007/projectApi)，下载MuTool即可查看详细api文档**
@@ -164,5 +163,14 @@ sidebar.setLetters(List<String>);
 
 可以使用setLetters自定义字母集合，默认为从A-Z和其他（#）和收藏（☆）
 
+## 六、MuFileTool
 
+* 文件工具类
 
+### 6.1 常用方法
+
+|                        方法                        |                    用途                    |
+| :------------------------------------------------: | :----------------------------------------: |
+|              File getSDCardRootPath()              |               得到SD卡根目录               |
+|    boolean fileExists(@NonNull String filePath)    |           判断该路径文件是否存在           |
+| boolean createOrExistsDir(@NonNull String dirPath) | 判断目录是否存在，不存在则判断是否创建成功 |
